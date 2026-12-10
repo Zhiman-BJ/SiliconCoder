@@ -1,0 +1,17 @@
+# Model weights and training checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+checkpoint-*/
+checkpoints/
+huggingface/
+
+# Local caches and credentials
+.cache/
+.env
+.env.*
+__pycache__/
+*.py[cod]
