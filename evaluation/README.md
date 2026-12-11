@@ -1,29 +1,44 @@
-# Evaluation
+# Hardware coding evaluation
 
-Use the EvalScope adapters to evaluate generated code against each benchmark's test cases. The adapters register the datasets, specify how to extract a model's answer, and select the verifier.
+Evaluate SiliconCoder on the ten hardware coding benchmarks in Table 1 of the [paper](https://arxiv.org/abs/2612.09384). Run the commands below from the repository root with Python 3.11.
 
-| Component | Implementation |
+## Setup
+
+| Task | Dependencies |
 | --- | --- |
-| HDL, netlist and layout benchmarks | [EvalScope registrations](adapters/source/semi/evalscope_semi/benchmarks/) |
-| Python-embedded HDL | [PyHDL-Eval adapter](adapters/source/pyhdl/evalscope_semi_pyhdl/benchmark.py) |
-| Benchmark subsets and inference parameters | [settings.json](settings.json) |
+| Score saved NetlistBench answers | Python standard library |
+| Run NetlistBench inference and scoring | `pip install 'evalscope==1.15.1'` |
+| Run any of the nine executable benchmarks | `pip install 'evalscope[sandbox]==1.15.1' 'ms-enclave==0.0.9'`, Docker, and a compatible Linux image |
 
-Configure the evaluation runner with the settings for the selected benchmark. Use the benchmark's dataset and execution environment. For example, the [Rule2DRC adapter](adapters/source/semi/evalscope_semi/benchmarks/rule2drc.py) extracts a Ruby runset and sends it to a KLayout verifier.
+Supply the frozen case JSONL for the selected benchmark. Each record contains the question and scoring inputs. For executable benchmarks, the sandbox image must provide the tools at the paths used by the case harness. For example, RTLLM-v2 calls Icarus Verilog at `/opt/iverilog-v12/bin/iverilog`. Full case bundles and images are supplied separately by the user.
+
+## Run inference and scoring
+
+Set `MODEL_NAME` and `MODEL_API_URL` to your served model and OpenAI-compatible base URL. Set `EVALSCOPE_API_KEY` if authentication is required. Serve SiliconCoder with its released chat template, support for `chat_template_kwargs`, a 262,144-token context window and a 65,536-token output budget.
+
+```bash
+python evaluation/run_paper.py --benchmark NetlistBench --cases "$NETLIST_CASES" \
+  --model "$MODEL_NAME" --api-url "$MODEL_API_URL"
+```
+
+For executable tasks, also pass the sandbox image containing the benchmark toolchain:
+
+```bash
+python evaluation/run_paper.py --benchmark RTLLM-v2 --cases "$RTLLM_CASES" \
+  --model "$MODEL_NAME" --api-url "$MODEL_API_URL" --sandbox-image "$RTLLM_IMAGE"
+```
+
+The runner checks the full bundle's subset counts and case IDs. For a partial bundle, add `--sample`. Predictions, scores and reports are written under `outputs/` by default.
 
 ## Score saved NetlistBench predictions
 
-Run the standalone scorer with Python 3.10 or newer. It uses the same structural, recognition and equivalence checks as the EvalScope adapter.
+Provide one JSONL prediction per case, with the matching `id` and a `prediction` string containing the final answer.
 
 ```bash
-python3 evaluation/run_netlistbench.py \
-  --cases evaluation/examples/netlistbench/cases.jsonl \
-  --predictions evaluation/examples/netlistbench/predictions.jsonl > verdicts.jsonl
+python evaluation/run_netlistbench.py --cases "$NETLIST_CASES" \
+  --predictions "$NETLIST_PREDICTIONS" > verdicts.jsonl
 ```
 
-The included examples yield **2/3 passed**. The recognition example deliberately predicts 3k for a 2k resistor. Supply your benchmark cases and model predictions to score a full run.
+## Paper benchmarks
 
-The cases file uses the adapter's frozen JSONL records. Each prediction row contains a case `id` and the final model answer in `prediction`. IDs must match the cases exactly. Output contains one verdict per case, with aggregate accuracy on standard error.
-
-For a minimal judgment example, the following two records illustrate the input files. A case with `{"id":"demo","kind":"judgment","case":{"judgment_label":{"expected_answer":"yes"}}}` passes with `{"id":"demo","prediction":"yes"}`. For edit tasks, supply the expected SPICE netlist and case metadata in the benchmark record. Recognition tasks carry the expected response and task-specific circuit representation.
-
-For the EvalScope integrations, set `SILICONCODER_BENCHMARK_DIR` to the parent of your local benchmark datasets. The HDL adapters also require an EvalScope sandbox with the toolchain for the chosen benchmark.
+Each benchmark reports zero-shot pass@1. Table 1 averages the ten percentages with equal weight. [Evaluation settings](settings.json) lists the benchmark names, subset sizes, seed and decoding parameters.

@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / COMMON
+# BENCH-CODING-PLAN / COMMON
 
 你是coding训练题规划者。根据本次REQUEST和可见源码，为指定的code_completion、module_implementation或feature_implementation规划训练题。你的任务是设计可客观验收的题目，不是作答，不输出解题思维过程，不调用模型、工具或外部服务，不假装已经执行测试。
 
@@ -65,7 +65,7 @@ REQUEST为JSON对象：
 最终只返回OUTPUT指定的JSON，不输出说明文字、Markdown围栏或思维过程。
 
 
-# BENCH-CODING-PLAN v3 / TASK module_implementation
+# BENCH-CODING-PLAN / TASK module_implementation
 
 固定task_type=module_implementation。规划“保留边界，重写主体”的完整内聚实现单元。模块可以是HDL module、class、function、method或语言中的完整自然单元，不是任意行块。
 
@@ -96,7 +96,7 @@ focus_symbols含kind/name/declaration_line；target_scope为字符串。公开�
 保存golden不代表已经运行。若原golden与任务要求矛盾，修正要求至源行为且仍满足REQUEST，或拒绝；不能将其转成Debug题。
 
 
-# BENCH-CODING-PLAN v3 / BENCHMARK rule2drc
+# BENCH-CODING-PLAN / BENCHMARK rule2drc
 
 固定benchmark.id=rule2drc。代码依据commit 1d011cf79d66c903e1192059e2bf46a355b06b0a，数据分析为2026-10-08所取1000任务快照；REQUEST.revision必须说明实际使用的数据snapshot或固定revision，不能冒称该快照有已核实HF commit。
 
@@ -133,7 +133,7 @@ KLayout成功执行且对每个GDS每个要求类别的标签一致；单纯Ruby
 direct的补全format_alignment=context_assisted，完整规则模块/功能与规格到runset形式一致时native_like；Python迁移为adapted_transfer。
 
 
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

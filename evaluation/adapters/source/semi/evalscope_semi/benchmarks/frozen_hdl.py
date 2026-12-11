@@ -106,7 +106,10 @@ def safe_path(root, value):
     return destination
 
 def run_case(case, candidate, timeout):
-    root = Path(tempfile.mkdtemp(prefix="frozen-hdl-"))
+    with tempfile.TemporaryDirectory(prefix="frozen-hdl-") as work_dir:
+        return run_in_directory(case, candidate, timeout, Path(work_dir))
+
+def run_in_directory(case, candidate, timeout, root):
     for path, content in case["harness"]["files"].items():
         safe_path(root, path).write_text(content, encoding="utf-8")
     for path, content in case["harness"].get("binary_files", {}).items():
@@ -158,6 +161,9 @@ def run_case(case, candidate, timeout):
         output_text = completed.stdout or ""
         combined.append(output_text)
         return_codes.append(completed.returncode)
+        if (Path(command[0]).name == "env" and completed.returncode in (126, 127)
+                and re.search(r"(?m)^(?:/[^:\n]+/)?env: ", output_text)):
+            raise RuntimeError("Harness executable could not start: " + output_text[-500:])
         if completed.returncode != 0:
             classifications = case["harness"].get("command_classifications", [])
             failure = classifications[len(return_codes) - 1] if classifications else "verifier_error"
@@ -194,7 +200,7 @@ def build_sandbox_script(case: dict[str, Any], candidate: str, timeout: int) -> 
         + "except subprocess.TimeoutExpired:\n"
         + "    _result = {'passed': False, 'failure': 'timeout'}\n"
         + "except Exception as _error:\n"
-        + "    _result = {'passed': False, 'failure': type(_error).__name__, "
+        + "    _result = {'infrastructure_error': type(_error).__name__, "
         + "'message': str(_error)[:500]}\n"
         + f"print({RESULT_MARKER!r} + json.dumps(_result, separators=(',', ':')))\n"
     )
@@ -204,6 +210,8 @@ def parse_sandbox_result(output: str) -> dict[str, Any]:
     for line in reversed(output.splitlines()):
         if line.startswith(RESULT_MARKER):
             value = json.loads(line[len(RESULT_MARKER) :])
+            if isinstance(value, dict) and "infrastructure_error" in value:
+                raise RuntimeError(f"Sandbox harness failed: {value}")
             if isinstance(value, dict) and isinstance(value.get("passed"), bool):
                 return value
     raise ValueError("frozen HDL sandbox result marker is missing")
@@ -219,9 +227,11 @@ def evaluate_in_sandbox(
     response = execute_sandbox_with_retry(
         adapter,
         code=build_sandbox_script(case, candidate, timeout),
-        timeout=timeout + 30,
+        timeout=timeout * len(case["harness"]["commands"]) + 30,
         language="python",
     )
+    if response.get("status", "error" if response.get("error") else "success") != "success":
+        raise RuntimeError(f"Sandbox execution failed: {response.get('error') or response.get('status')}")
     result = parse_sandbox_result(str(response.get("output", "")))
     details = {
         key: result[key]

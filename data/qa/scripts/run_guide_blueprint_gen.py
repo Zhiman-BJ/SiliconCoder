@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate guide-driven Blueprint V2 objects with a critic fallback loop.
+"""Generate guide-driven Blueprint objects with a critic fallback loop.
 
 Each planned job carries source chunks plus neighboring orientation chunks.
-Stage 1 asks the model for one Blueprint V2 JSON grounded in those chunks and
+Stage 1 asks the model for one Blueprint JSON grounded in those chunks and
 the guide essence summary. Stage 2 runs an adversarial critic: chunk
 selections that cannot support an executable task are abandoned; fixable
 blueprints get one revision round before the final verdict. Chunk selection
@@ -271,7 +271,7 @@ def build_generation_prompt(
         "是你理解 chunk 来源章节的背景：\n\n<essence>\n"
         + essence
         + "\n</essence>\n\n"
-        "基于下方 source chunks（唯一技术证据）规划恰好一个 Blueprint V2 JSON 对象。\n\n"
+        "基于下方 source chunks（唯一技术证据）规划恰好一个 Blueprint JSON 对象。\n\n"
         "生成前置判定（先做完再输出 Blueprint）：\n"
         "P0. 证据闭包：逐一列出你准备放进 scenario、required_commands、project_contract、oracle 的"
         "每个命令、选项、文件名、路径、接口名和固定值，必须能在 source chunks 或 contract_hint/"
@@ -387,7 +387,7 @@ def build_revision_prompt(
     ]
     return (
         "以下 Blueprint 已通过固定 source selection 的可修复性判断。请进行恰好一次字段级修订，"
-        "输出修正后的完整 Blueprint V2 JSON。\n\n"
+        "输出修正后的完整 Blueprint JSON。\n\n"
         "不可变字段：task_id、node_ids、source_chunks、task_type、difficulty。不得增加、删除或替换"
         "证据 chunk，不得切换软件、任务主题或验证路线。若问题必须依赖新增证据才能解决，返回 "
         '{"generation_status":"skip","task_id":"<原值>","skip_reason":"selection_unrepairable",'

@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK chipbench
+# BENCH-CODING-PLAN / BENCHMARK chipbench
 
 固定benchmark.id=chipbench，指zhongkaiyu/ChipBench的AI设计评测，依据commit b4ba3a06759804ec88c26c3cf15b28b9a90b3443，不是MIRALab布局ChiPBench。
 

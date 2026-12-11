@@ -31,6 +31,29 @@ def extract_systemverilog(model_output: str) -> str:
     return model_output.strip()
 
 
+def candidate_files(case: dict[str, Any], answer: str) -> dict[str, str]:
+    paths = list(case["output"]["context"])
+    sources = dict.fromkeys(paths, "")
+    blocks = re.findall(
+        r"```(?:systemverilog|sv|verilog)?\s*\n(.*?)```", answer,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if len(paths) > 1 and len(blocks) == len(paths):
+        by_module = {PurePosixPath(path).stem: path for path in paths}
+        assigned = {}
+        for block in blocks:
+            names = re.findall(r"^\s*module\s+(?:automatic\s+|static\s+)?([\w$]+)", block, re.MULTILINE)
+            matches = {by_module[name] for name in names if name in by_module}
+            if len(matches) != 1:
+                break
+            assigned[matches.pop()] = block.strip()
+        if len(assigned) == len(paths):
+            return assigned
+    # The frozen Icarus harness compiles all listed files in one invocation.
+    sources[paths[0]] = extract_systemverilog(answer)
+    return sources
+
+
 def _validate_relative_path(value: str) -> str:
     path = PurePosixPath(value)
     if path.is_absolute() or ".." in path.parts or not path.parts:
@@ -44,6 +67,8 @@ def validate_case(case: dict[str, Any]) -> None:
     input_context = case.get("input", {}).get("context", {})
     output_context = case.get("output", {}).get("context", {})
     harness_files = case.get("harness", {}).get("files", {})
+    if not isinstance(case.get("input", {}).get("prompt"), str):
+        raise ValueError("CVDP case has no user prompt")
     if not isinstance(input_context, dict) or not isinstance(output_context, dict):
         raise ValueError("CVDP context must be a file map")
     if not output_context:
@@ -57,6 +82,7 @@ def validate_case(case: dict[str, Any]) -> None:
 
 
 _SANDBOX_HARNESS = r'''
+import xml.etree.ElementTree as ET
 import json
 import os
 from pathlib import Path
@@ -77,18 +103,19 @@ def safe_path(root, value):
     return destination
 
 def rewrite_path_value(value, root):
-    value = value.replace("/code/", str(root) + "/")
-    value = value.replace("/src/", str(root / "src") + "/")
-    value = value.replace("/rundir/", str(root / "rundir") + "/")
-    return value
+    roots = {"code": root, "src": root / "src", "rundir": root / "rundir"}
+    return re.sub(r"(?<![^\s:])/(code|src|rundir)(?=/|[\s:]|$)",
+                  lambda match: str(roots[match.group(1)]), value)
 
 def run_case(case, candidate, timeout):
-    root = Path(tempfile.mkdtemp(prefix="cvdp-"))
+    with tempfile.TemporaryDirectory(prefix="cvdp-") as work_dir:
+        return run_in_directory(case, candidate, timeout, Path(work_dir))
+
+def run_in_directory(case, candidate, timeout, root):
     for path, content in case["input"].get("context", {}).items():
         safe_path(root, path).write_text(content, encoding="utf-8")
-    outputs = list(case["output"]["context"])
-    for index, path in enumerate(outputs):
-        safe_path(root, path).write_text(candidate if index == 0 else "", encoding="utf-8")
+    for path, source in candidate.items():
+        safe_path(root, path).write_text(source, encoding="utf-8")
     for path, content in case["harness"]["files"].items():
         safe_path(root, path).write_text(content, encoding="utf-8")
 
@@ -104,9 +131,10 @@ def run_case(case, candidate, timeout):
     env["PYTHONPATH"] = str(root / "src") + os.pathsep + env.get("PYTHONPATH", "")
     cache = root / "rundir/harness/.cache"
     cache.mkdir(parents=True, exist_ok=True)
+    results_path = cache / "pytest-results.xml"
     command = [
         sys.executable, "-m", "pytest", "-s", "-v", "-o",
-        "cache_dir=" + str(cache), str(root / "src/test_runner.py"),
+        "cache_dir=" + str(cache), "--junitxml", str(results_path), str(root / "src/test_runner.py"),
     ]
     completed = subprocess.run(
         command,
@@ -119,7 +147,13 @@ def run_case(case, candidate, timeout):
         check=False,
     )
     output = completed.stdout or ""
+    if completed.returncode in {2, 3, 4, 5} or "No module named pytest" in output:
+        raise RuntimeError(f"pytest could not run the harness (exit {completed.returncode}): {output[-500:]}")
     passed = completed.returncode == 0
+    if passed:
+        tests = ET.parse(results_path).findall(".//testcase")
+        if not any(test.find("skipped") is None for test in tests):
+            raise RuntimeError("pytest executed no active test cases")
     summary = ""
     for line in reversed(output.splitlines()):
         if re.search(r"\b(?:passed|failed|error|errors)\b", line, re.IGNORECASE):
@@ -138,14 +172,15 @@ def run_case(case, candidate, timeout):
 
 def build_sandbox_script(case: dict[str, Any], candidate: str, timeout: int) -> str:
     validate_case(case)
+    sources = candidate_files(case, candidate)
     return (
         _SANDBOX_HARNESS
         + "\ntry:\n"
-        + f"    _result = run_case({case!r}, {candidate!r}, {timeout!r})\n"
+        + f"    _result = run_case({case!r}, {sources!r}, {timeout!r})\n"
         + "except subprocess.TimeoutExpired:\n"
         + "    _result = {'passed': False, 'failure': 'timeout'}\n"
         + "except Exception as _error:\n"
-        + "    _result = {'passed': False, 'failure': type(_error).__name__, "
+        + "    _result = {'infrastructure_error': type(_error).__name__, "
         + "'message': str(_error)[:500]}\n"
         + f"print({RESULT_MARKER!r} + json.dumps(_result, separators=(',', ':')))\n"
     )
@@ -155,6 +190,8 @@ def parse_sandbox_result(output: str) -> dict[str, Any]:
     for line in reversed(output.splitlines()):
         if line.startswith(RESULT_MARKER):
             value = json.loads(line[len(RESULT_MARKER) :])
+            if isinstance(value, dict) and "infrastructure_error" in value:
+                raise RuntimeError(f"Sandbox harness failed: {value}")
             if isinstance(value, dict) and isinstance(value.get("passed"), bool):
                 return value
     raise ValueError("CVDP sandbox result marker is missing")
@@ -173,6 +210,8 @@ def evaluate_in_sandbox(
         timeout=timeout + 30,
         language="python",
     )
+    if response.get("status", "error" if response.get("error") else "success") != "success":
+        raise RuntimeError(f"Sandbox execution failed: {response.get('error') or response.get('status')}")
     result = parse_sandbox_result(str(response.get("output", "")))
     details = {
         key: result[key]

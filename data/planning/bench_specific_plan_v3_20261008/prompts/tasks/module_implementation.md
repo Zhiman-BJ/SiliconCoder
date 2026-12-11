@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / TASK module_implementation
+# BENCH-CODING-PLAN / TASK module_implementation
 
 固定task_type=module_implementation。规划“保留边界，重写主体”的完整内聚实现单元。模块可以是HDL module、class、function、method或语言中的完整自然单元，不是任意行块。
 

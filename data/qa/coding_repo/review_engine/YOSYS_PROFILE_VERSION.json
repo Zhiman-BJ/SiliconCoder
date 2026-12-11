@@ -1,14 +1,10 @@
 {
-  "version": "yosys-current-plans-v1",
-  "date": "2026-09-26",
-  "online_validation": "not_run",
-  "execution_validation": "not_run",
+  "version": "yosys-repository-qa",
   "files": {
     "coding_repo/generation/yosys_system.txt": "416d0461a7aa31a0385f028a6c54db923d4f26772f0ecd16a3c6dfa1326ff72a",
     "coding_repo/generation/yosys_rewrite.txt": "2d945829bd7eb831e2586880d5ed05dd0184f154d4ee4d44bb33bc8ae28f7440",
-    "coding_repo/review_engine/prompts/yosys_question_guidance.txt": "b46c04d44eb24cf7390fe936f16b0b3cc979c23caed7876710225b7d7985a51d",
-    "coding_repo/review_engine/prompts/yosys_answer_guidance.txt": "bd507b3439e0f1035d7701e66d9bb39fde64fb0491c72a10e9a10c1c4bd5355d",
-    "coding_repo/review_engine/prompts/yosys_evidence_guidance.txt": "b2f40d6644bdaa63ef2776f7ee24fb4d1f5cdc7889b848d131287fab1cddbf89",
-    "docs/yosys_prompt_dump.json": "f5bde6529a5f724920019d4dd741ad56be9926fde5905b99e90f1c7ea57ad04a"
+    "coding_repo/review_engine/prompts/yosys_question_guidance.txt": "7fed317c0b822ab33c392b57d469a0ddfd01010aad7d80a56b4119d6247f6972",
+    "coding_repo/review_engine/prompts/yosys_answer_guidance.txt": "c4133413fea5e0242bbfd8b950cfac1e37f06c0f91a6bf89d8fc345f38004e70",
+    "coding_repo/review_engine/prompts/yosys_evidence_guidance.txt": "7247235adea566f1eb9d5335d61a477dd5db9676d85746fc65a86e831a02dea5"
   }
 }

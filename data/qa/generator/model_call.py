@@ -1,4 +1,4 @@
-"""Shared V13 QA model call with deterministic evidence validation."""
+"""Shared QA model call with deterministic evidence validation."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def call_and_validate_qa(
     relevance_gate: dict[str, Any],
     sample_dir: Path,
 ) -> dict[str, Any]:
-    """Call the V13 generator and enforce the saved evidence contract."""
+    """Call the generator and enforce the saved evidence contract."""
 
     validation_error = ""
     prior_attempts = max(

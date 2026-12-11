@@ -1,4 +1,4 @@
-"""Single source of truth for the maintained V13 pipeline contracts."""
+"""Single source of truth for the QA pipeline contracts."""
 
 PIPELINE_VERSION = "V13"
 POLICY_VERSION = "v13_classic_method_transferability"

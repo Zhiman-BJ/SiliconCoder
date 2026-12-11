@@ -7,6 +7,6 @@
   "benchmarks": ["rtllm_v2", "archxbench", "netlistbench", "rule2drc", "pyhdl_eval", "chipbench"],
   "composition_order": ["common", "task", "benchmark", "output", "REQUEST or REQUESTS JSON"],
   "assembled_count": 18,
-  "debug": "unchanged; use bench_specific_plan_v2_20261008/debug_profiles",
-  "compatibility": "New result envelope with plan/alignment; not directly consumable by the v1 strict plans validator. Materialize source excerpts/hashes and apply v3 review rules before training release."
+  "debug": "Use the debugging profiles in data/planning/configs/bench_debug_profiles.",
+  "compatibility": "The result contains plan and alignment fields. Materialize source excerpts and hashes before validating plans for training."
 }

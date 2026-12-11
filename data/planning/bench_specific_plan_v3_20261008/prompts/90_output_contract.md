@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

@@ -5,24 +5,31 @@ import re
 
 _FENCE = re.compile(r"```(?:\w+)?\s*\n?(.*?)```", re.DOTALL)
 _CODE_TAG = re.compile(r"<code>\s*(.*?)\s*</code\s*>", re.DOTALL | re.IGNORECASE)
-_MODULE = re.compile(r"(?ms)^\s*module\b.*?^\s*endmodule\b")
+
+
+def final_answer(text: str) -> str:
+    """Handle chat servers that include a leading thinking block in content."""
+    stripped = text.lstrip()
+    if stripped.startswith("<think>"):
+        return stripped.partition("</think>")[2].lstrip()
+    # The released template may prefill the opening tag before generation.
+    boundary = re.search(r"(?m)^[ \t]*</think>[ \t]*(?:\r?\n|$)", text)
+    if boundary:
+        return text[boundary.end():].lstrip()
+    return text
 
 
 def extract_code(prediction: str, mode: str) -> str:
-    text = prediction
-    if "assistantfinal" in text:
-        text = text.rsplit("assistantfinal", 1)[1]
-    if "</think>" in text:
-        text = text.rsplit("</think>", 1)[1]
+    text = final_answer(prediction)
     code_blocks = _CODE_TAG.findall(text)
     if code_blocks:
-        text = code_blocks[-1]
+        text = "\n\n".join(code_blocks) if mode == "verilog" else code_blocks[-1]
     fenced_blocks = _FENCE.findall(text)
+    if mode == "verilog" and fenced_blocks:
+        return "\n\n".join(block.strip() for block in fenced_blocks)
     if fenced_blocks:
         text = fenced_blocks[-1]
-    if mode == "verilog":
-        modules = _MODULE.findall(text)
-        return modules[-1].strip() if modules else text.strip()
+
     if mode == "notsotiny":
         lines = []
         for line in text.splitlines():

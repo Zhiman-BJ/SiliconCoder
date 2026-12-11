@@ -265,7 +265,7 @@ def build_qa_prompt(
     )
     if isinstance(composition_plan, dict):
         if evidence_usage_policy != "prefer_multiple_allow_subset":
-            raise ValueError("unsupported V13 evidence usage policy")
+            raise ValueError("unsupported evidence usage policy")
         composition_intro = (
             "前置门控给出的是候选证据池，不是必用清单。应优先尝试自然使用多个 chunk，"
             "但可以删除任意冗余、泄露答案或不能服务同一目标的候选。\n"
@@ -589,7 +589,7 @@ def validate_qa_response(
             composition_mode = composition_plan.get("mode")
             evidence_usage_policy = composition_plan.get("evidence_usage_policy")
             if evidence_usage_policy != "prefer_multiple_allow_subset":
-                errors.append("unsupported V13 evidence usage policy")
+                errors.append("unsupported evidence usage policy")
             if composition_mode == "current_only" and used_evidence_ids:
                 errors.append("current_only QA must not use evidence chunks")
     if len(used_ids) > 5:

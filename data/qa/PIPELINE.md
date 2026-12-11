@@ -1,11 +1,11 @@
-# V13 整体流程
+# QA 合成流程
 
-本文档说明 V13 从原始知识树和 Chunk Metadata 到最终 SFT JSONL 的完整数据流、输入契约、
+本文档说明流水线从原始知识树和 Chunk Metadata 到最终 SFT JSONL 的完整数据流、输入契约、
 模型调用边界和运行方式。仓库只维护这一条主流程。
 
 ## 1. 核心原则
 
-V13 对三类数据的职责做严格区分：
+流水线对三类数据的职责做严格区分：
 
 | 数据 | 职责 | 是否为原始输入 |
 |---|---|---|
@@ -48,7 +48,7 @@ flowchart TD
     P --> Q["调用 4：独立语义与时效 Verify"]
 
     Q --> R{"Verify 结果"}
-    R -->|"pass"| S["最终 V13 SFT JSONL"]
+    R -->|"pass"| S["最终 SFT JSONL"]
     R -->|"repair"| T["应用明确修复并再次 Verify"]
     R -->|"reject"| U["依据拒绝原因重新生成并再次 Verify"]
     S --> V["可选：CoT 路由与合成"]
@@ -340,7 +340,7 @@ runs/experiment_001/
 需要通过专用脚本处理并重新 Verify，不能直接进入最终数据。
 
 Verify 默认关闭模型内部 thinking，端到端入口也会显式传入 `--disable-thinking`。
-每累计 100 条 Verify pass，会在 `04_final/parts/` 原子发布一个不可变 V13 JSONL part；
+每累计 100 条 Verify pass，会在 `04_final/parts/` 原子发布一个不可变 JSONL part；
 最后不足 100 条的 part 在 Verify 正常结束时发布。Q-only 可只消费已出现的正式 part 文件。
 
 最终 QA 的 `knowledge.anchor_node_id` 记录 anchor 所属叶节点，
@@ -420,7 +420,7 @@ Code Validation 不绑某一台机器。策略在 `configs/code_validation.json`
 
 ## 11. 可选 CoT
 
-CoT 只对最终通过 Verify 的 V13 QA 执行：
+CoT 只对最终通过 Verify 的 QA 执行：
 
 ```bash
 python scripts/run_cot_routing.py \
@@ -431,7 +431,7 @@ python scripts/run_cot_routing.py \
   --dry-run
 ```
 
-默认将全部 QA 路由到 `q_only`。基础 V13 QA 不包含合成 CoT，CoT 路由不会回写原始 QA。
+默认将全部 QA 路由到 `q_only`。基础 QA 不包含合成 CoT，CoT 路由不会回写原始 QA。
 
 Q-only 路由中的 `status=reject` 可以在不覆盖原始产物的情况下修复并重新审核：
 
@@ -456,4 +456,4 @@ claim/evidence gate。只有 reviewer 判为 `pass` 的修复才替换到新 aud
 | Verify schema | `claim-semantic-v10` |
 | CoT envelope | `semiconductor-connected-qa-v13-cot` |
 
-代码和数据契约版本集中定义在 `version.py`。完整 prompt 与质量约束见 `V13.md`。
+代码和数据契约版本集中定义在 `version.py`。

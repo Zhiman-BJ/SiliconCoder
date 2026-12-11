@@ -73,7 +73,7 @@ CANONICAL_CONTRACT_FIELDS = {
 
 
 def _file_specs(value: Any) -> list[dict[str, Any]]:
-    """Normalize string/object file declarations from Blueprint V2."""
+    """Normalize string/object file declarations from Blueprint."""
     if not isinstance(value, list):
         return []
     output: list[dict[str, Any]] = []

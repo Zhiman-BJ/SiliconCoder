@@ -1,4 +1,4 @@
-"""Post-V13 chain-of-thought enrichment and routing."""
+"""Post-verification chain-of-thought enrichment and routing."""
 
 from cot.routing import (
     ROUTE_HACK_LONG_THOUGHT,

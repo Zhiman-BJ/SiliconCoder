@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "semiconductor-connected-qa-v13-cot",
-  "title": "V13 QA with optional post-verification thinking enrichment",
+  "title": "QA with optional post-verification thinking enrichment",
   "type": "object",
   "additionalProperties": false,
   "required": [

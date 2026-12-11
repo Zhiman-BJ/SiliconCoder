@@ -204,7 +204,7 @@ def compact_references(record: dict[str, Any]) -> list[dict[str, Any]]:
 def ground_truth_claims(record: dict[str, Any]) -> list[str]:
     claims = record.get("supporting_claims")
     if not isinstance(claims, list) or not claims:
-        raise ValueError("V13 record needs non-empty supporting_claims")
+        raise ValueError("record needs non-empty supporting_claims")
     values: list[str] = []
     for index, item in enumerate(claims, start=1):
         claim = item.get("claim") if isinstance(item, dict) else None

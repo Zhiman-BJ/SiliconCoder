@@ -1,13 +1,12 @@
 {
   "schema": "zhiman.k3-qa-authoring-prompt/v1",
-  "version": "k3-qa-authoring-v3.5-acceptance-witness-20260913",
-  "date": "2026-09-13",
+  "version": "evidence-grounded-qa",
   "model": "kimi-k3",
   "modes": [
     "first_pass_generation",
     "joint_rewrite"
   ],
-  "review_alignment": "qa-only-qwen-v4.3",
+  "review_alignment": "question-answer-evidence",
   "output_fields": [
     "question",
     "answer",

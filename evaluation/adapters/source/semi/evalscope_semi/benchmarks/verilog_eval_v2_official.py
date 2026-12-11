@@ -79,9 +79,11 @@ def prepare_official_candidate(
     """
     if case.get("subset") != CODE_COMPLETE_SUBSET:
         return case, candidate
-    if not re.search(r"\bmodule\s+TopModule\b", candidate, flags=re.IGNORECASE):
+    # Comments and string literals in body completions can mention the top module.
+    syntax = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', " ", candidate, flags=re.DOTALL)
+    if not re.search(r"\bmodule\s+(?:(?:automatic|static)\s+)?TopModule\b", syntax):
         return case, candidate
-    if not re.search(r"\bendmodule\b", candidate, flags=re.IGNORECASE):
+    if not re.search(r"\bendmodule\b", syntax):
         return case, candidate
     prepared_case = {
         **case,

@@ -16,8 +16,8 @@ from evalscope_semi.benchmarks.frozen_adapter import FrozenSandboxAdapter
     default_subset="easy", prompt_template="{question}",
     system_prompt="Return only the complete optimized Verilog module named opt_model.",
     few_shot_num=0, metric_list=["acc", "pass@1"],
+    primary_metric="pass@1",
     tags=["Semiconductor", "Coding", "Verilog", "PPA", "Sandbox"],
-    extra_params={"generation_defaults": {"thinking": None, "maxTokens": 32768, "temperature": 0, "timeout": 1200, "retries": 1}},
 ))
 class PlutoAdapter(FrozenSandboxAdapter):
     EVALUATOR = "pluto-derived-functional-only-testbench"

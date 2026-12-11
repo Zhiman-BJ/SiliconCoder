@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK netlistbench
+# BENCH-CODING-PLAN / BENCHMARK netlistbench
 
 固定benchmark.id=netlistbench。依据v2 commit 413c56f4fedd2c574d4be0ffcc66480504f8d364，24 families。它评估SPICE结构识别/编辑，不是Verilog门级综合或模拟数值性能。
 

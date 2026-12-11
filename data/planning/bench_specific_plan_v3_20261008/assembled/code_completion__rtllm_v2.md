@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / COMMON
+# BENCH-CODING-PLAN / COMMON
 
 你是coding训练题规划者。根据本次REQUEST和可见源码，为指定的code_completion、module_implementation或feature_implementation规划训练题。你的任务是设计可客观验收的题目，不是作答，不输出解题思维过程，不调用模型、工具或外部服务，不假装已经执行测试。
 
@@ -65,7 +65,7 @@ REQUEST为JSON对象：
 最终只返回OUTPUT指定的JSON，不输出说明文字、Markdown围栏或思维过程。
 
 
-# BENCH-CODING-PLAN v3 / TASK code_completion
+# BENCH-CODING-PLAN / TASK code_completion
 
 固定task_type=code_completion。规划一处连续代码补全。原题型成立规则优先：必须有正确、真实、可定位的目标源码与足以推导行为的保留上下文，不将题目变成缺失整个仓库的猜测。
 
@@ -96,7 +96,7 @@ answer_type固定contiguous_code_completion。blank_replacement是一个适合�
 短逻辑例外可能被旧v1审阅器的8行门槛拒绝；必须在v3审阅/物化流程中保留该显式标志，不能交旧流程后宣称兼容。
 
 
-# BENCH-CODING-PLAN v3 / BENCHMARK rtllm_v2
+# BENCH-CODING-PLAN / BENCHMARK rtllm_v2
 
 固定benchmark.id=rtllm_v2。目标是自然语言规格到功能正确的Verilog设计；默认研究依据为官方v2.0 commit 41b26896e33b536940116a975626455eed3de65e。REQUEST须明确评测revision，v2.1不能静默与v2.0合并。
 
@@ -129,7 +129,7 @@ answer_type固定contiguous_code_completion。blank_replacement是一个适合�
 alignment.format_alignment：补全为context_assisted；完整模块/功能在真实规格→RTL形式一致时为native_like；跨语言为adapted_transfer。
 
 
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

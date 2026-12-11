@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared V13 I/O, retrieval scoring, source loading, and model-call helpers."""
+"""Shared I/O, retrieval scoring, source loading, and model-call helpers."""
 
 from __future__ import annotations
 

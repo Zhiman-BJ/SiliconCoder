@@ -64,7 +64,7 @@ def build_contract_record(record: dict[str, Any]) -> dict[str, Any]:
     if isinstance(semantic, dict):
         if semantic.get("schema_version") != VERIFIER_SCHEMA_VERSION:
             raise ContractError(
-                f"V13 accepts only {VERIFIER_SCHEMA_VERSION} verification records"
+                f"The QA pipeline accepts only {VERIFIER_SCHEMA_VERSION} verification records"
             )
         semantic_status = semantic.get("status")
         status = {

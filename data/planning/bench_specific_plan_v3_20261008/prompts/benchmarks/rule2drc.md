@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK rule2drc
+# BENCH-CODING-PLAN / BENCHMARK rule2drc
 
 固定benchmark.id=rule2drc。代码依据commit 1d011cf79d66c903e1192059e2bf46a355b06b0a，数据分析为2026-10-08所取1000任务快照；REQUEST.revision必须说明实际使用的数据snapshot或固定revision，不能冒称该快照有已核实HF commit。
 

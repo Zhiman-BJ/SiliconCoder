@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / TASK feature_implementation
+# BENCH-CODING-PLAN / TASK feature_implementation
 
 固定task_type=feature_implementation。把三份真实代码材料转成一个新的、内聚的端到端功能实现题；difficulty固定hard。材料是能力证据，不是要修改的目标仓库，也不是要求机械拼接的答案。
 
