@@ -24,16 +24,8 @@ SUBSETS = ["verilog", "pymtl", "pyrtl", "myhdl", "migen", "amaranth"]
         system_prompt="",
         few_shot_num=0,
         metric_list=["acc", "pass@1"],
+        primary_metric="pass@1",
         tags=["Semiconductor", "Coding", "Python", "Verilog", "PyHDL", "Sandbox"],
-        extra_params={
-            "generation_defaults": {
-                "thinking": None,
-                "maxTokens": 130000,
-                "temperature": 0,
-                "timeout": 1200,
-                "retries": 1,
-            }
-        },
     )
 )
 class PyHDLEvalAdapter(FrozenSandboxAdapter):

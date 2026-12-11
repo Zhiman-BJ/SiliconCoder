@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / COMMON
+# BENCH-CODING-PLAN / COMMON
 
 你是coding训练题规划者。根据本次REQUEST和可见源码，为指定的code_completion、module_implementation或feature_implementation规划训练题。你的任务是设计可客观验收的题目，不是作答，不输出解题思维过程，不调用模型、工具或外部服务，不假装已经执行测试。
 
@@ -65,7 +65,7 @@ REQUEST为JSON对象：
 最终只返回OUTPUT指定的JSON，不输出说明文字、Markdown围栏或思维过程。
 
 
-# BENCH-CODING-PLAN v3 / TASK code_completion
+# BENCH-CODING-PLAN / TASK code_completion
 
 固定task_type=code_completion。规划一处连续代码补全。原题型成立规则优先：必须有正确、真实、可定位的目标源码与足以推导行为的保留上下文，不将题目变成缺失整个仓库的猜测。
 
@@ -96,7 +96,7 @@ answer_type固定contiguous_code_completion。blank_replacement是一个适合�
 短逻辑例外可能被旧v1审阅器的8行门槛拒绝；必须在v3审阅/物化流程中保留该显式标志，不能交旧流程后宣称兼容。
 
 
-# BENCH-CODING-PLAN v3 / BENCHMARK chipbench
+# BENCH-CODING-PLAN / BENCHMARK chipbench
 
 固定benchmark.id=chipbench，指zhongkaiyu/ChipBench的AI设计评测，依据commit b4ba3a06759804ec88c26c3cf15b28b9a90b3443，不是MIRALab布局ChiPBench。
 
@@ -142,7 +142,7 @@ RTL类：编译、固定接口、正常/边界/连续请求/复位等适用trace
 direct补全format_alignment=context_assisted，完整规格到对应后端实现的模块/功能native_like；非原生转换仅在明确transfer时adapted_transfer。
 
 
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

@@ -4,11 +4,12 @@ import os
 from pathlib import Path
 from typing import Any
 
-from evalscope.api.benchmark import BenchmarkMeta, DefaultDataAdapter
+from evalscope.api.benchmark import BenchmarkMeta
 from evalscope.api.dataset import Sample
 from evalscope.api.metric import Score
 from evalscope.api.registry import register_benchmark
 
+from .case_adapter import CaseAdapter
 from evalscope_semi.benchmarks.netlist_oracle import evaluate_case
 
 
@@ -31,26 +32,19 @@ SUBSETS = [
     default_subset="device_replace", prompt_template="{question}", system_prompt="",
     few_shot_num=0, metric_list=["acc"],
     tags=["Semiconductor", "SPICE", "Netlist", "Recognition", "Editing"],
-    extra_params={"generation_defaults": {"thinking": None, "maxTokens": 32768, "temperature": 0, "timeout": 1200, "retries": 1}},
 ))
-class NetlistBenchAdapter(DefaultDataAdapter):
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self.reformat_subset = True
-        self._cases: dict[str, dict[str, Any]] = {}
-
-    def load_from_disk(self, use_local_loader: bool = False):
-        return super().load_from_disk(use_local_loader=True)
-
+class NetlistBenchAdapter(CaseAdapter):
     def record_to_sample(self, record: dict[str, Any]) -> Sample:
-        case_id = str(record.get("id", ""))
+        case_id = record.get("id")
         kind = str(record.get("kind", ""))
-        if not case_id or kind not in {"edit", "judgment", "recognition"}:
+        if not isinstance(case_id, str) or not case_id.strip() or kind not in {"edit", "judgment", "recognition"}:
             raise ValueError("invalid frozen NetlistBench row")
-        self._cases[case_id] = record
+        if not isinstance(record.get("input", {}).get("prompt"), str):
+            raise ValueError("NetlistBench requires a frozen user prompt")
+        identity = self.remember_case(record)
         return Sample(
             input=str(record["input"]["prompt"]), target="",
-            subset_key=str(record["subset"]), metadata={"case_id": case_id, "kind": kind},
+            subset_key=str(record["subset"]), metadata={**identity, "kind": kind},
         )
 
     def extract_answer(self, prediction: str, task_state: Any) -> str:
@@ -61,21 +55,10 @@ class NetlistBenchAdapter(DefaultDataAdapter):
 
     def match_score(self, original_prediction: str, filtered_prediction: str, reference: str, task_state: Any) -> Score:
         del reference
-        case_id = str((task_state.metadata or {}).get("case_id", ""))
         score = Score(prediction=original_prediction, extracted_prediction=filtered_prediction, main_score_name="acc")
-        record = self._cases.get(case_id)
-        if record is None:
-            score.value = {"acc": False}
-            score.explanation = "NetlistBench case payload was not loaded"
-            score.metadata = {"failure": "MissingCasePayload"}
-            return score
-        try:
-            passed, details = self._evaluate(record, filtered_prediction)
-            score.value = {"acc": bool(passed)}
-            score.explanation = f"Official NetlistBench v2 oracle: {'Passed' if passed else 'Failed'}"
-            score.metadata = {"evaluator": "netlistbench-v2-official", "official_revision": REVISION, **details}
-        except Exception as error:
-            score.value = {"acc": False}
-            score.explanation = f"NetlistBench evaluator infrastructure failed: {error}"
-            score.metadata = {"failure": type(error).__name__, "failure_class": "infrastructure_error"}
+        record = self.lookup_case(task_state)
+        passed, details = self._evaluate(record, filtered_prediction)
+        score.value = {"acc": bool(passed)}
+        score.explanation = f"Official NetlistBench v2 oracle: {'Passed' if passed else 'Failed'}"
+        score.metadata = {"evaluator": "netlistbench-v2-official", "official_revision": REVISION, **details}
         return score

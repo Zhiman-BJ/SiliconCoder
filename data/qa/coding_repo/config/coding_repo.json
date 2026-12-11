@@ -42,7 +42,7 @@
     "enable_thinking": true
   },
   "k3_qa_authoring": {
-    "prompt_version": "v3-evidence-grounded",
+    "prompt_version": "evidence-grounded",
     "evidence_required": true,
     "stream": true,
     "generation_thinking": false,

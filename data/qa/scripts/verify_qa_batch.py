@@ -71,7 +71,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--pass-parts-dir",
         type=Path,
-        help="Publish immutable V13 contract parts here as Verify passes accumulate.",
+        help="Publish immutable contract parts here as Verify passes accumulate.",
     )
     parser.add_argument("--pass-part-size", type=int, default=100)
     thinking_group = parser.add_mutually_exclusive_group()

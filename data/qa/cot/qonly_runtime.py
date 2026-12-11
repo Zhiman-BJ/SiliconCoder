@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V13 Q-only teacher and read-only claim/evidence reviewer runtime."""
+"""Q-only teacher and read-only claim/evidence reviewer runtime."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from typing import Any
 
 
 PIPELINE_VERSION = "v13_qonly_runtime"
-# Stable identity for the V13 prompt/schema contract. Operational selection of
+# Stable identity for the prompt/schema contract. Operational selection of
 # a supported reasoning effort does not change the durable stage contract.
 EXECUTION_CONTRACT_SHA256 = (
     "c58b8b8ec105b053b1f4285d15dc5617aacba05819d9aa770b5f0cc706fe38ef"

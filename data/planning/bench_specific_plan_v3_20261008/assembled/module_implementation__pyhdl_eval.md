@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / COMMON
+# BENCH-CODING-PLAN / COMMON
 
 你是coding训练题规划者。根据本次REQUEST和可见源码，为指定的code_completion、module_implementation或feature_implementation规划训练题。你的任务是设计可客观验收的题目，不是作答，不输出解题思维过程，不调用模型、工具或外部服务，不假装已经执行测试。
 
@@ -65,7 +65,7 @@ REQUEST为JSON对象：
 最终只返回OUTPUT指定的JSON，不输出说明文字、Markdown围栏或思维过程。
 
 
-# BENCH-CODING-PLAN v3 / TASK module_implementation
+# BENCH-CODING-PLAN / TASK module_implementation
 
 固定task_type=module_implementation。规划“保留边界，重写主体”的完整内聚实现单元。模块可以是HDL module、class、function、method或语言中的完整自然单元，不是任意行块。
 
@@ -96,7 +96,7 @@ focus_symbols含kind/name/declaration_line；target_scope为字符串。公开�
 保存golden不代表已经运行。若原golden与任务要求矛盾，修正要求至源行为且仍满足REQUEST，或拒绝；不能将其转成Debug题。
 
 
-# BENCH-CODING-PLAN v3 / BENCHMARK pyhdl_eval
+# BENCH-CODING-PLAN / BENCHMARK pyhdl_eval
 
 固定benchmark.id=pyhdl_eval。依据commit 8454f85774cdbe7ad3123cd57c8104fc2681e4dd，168题、19子类。每次只选一个目标框架和一个主子类，不能把PyMTL/PyRTL/Migen/Amaranth API混写。
 
@@ -133,7 +133,7 @@ direct目标为target_language=Python、artifact_kind=python_hdl_design，target
 direct补全format_alignment=context_assisted，符合规格到DSL/Verilog的完整模块/功能native_like；跨框架transfer为adapted_transfer。
 
 
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

@@ -1,6 +1,5 @@
 {
-  "version": "qa-gt-v4.3",
-  "date": "2026-09-13",
+  "version": "question-answer-evidence",
   "scope": "Question and GT Answer; CoT excluded",
   "files": {
     "contract.py": "b10096797ca13d242a30b1bf3c32ee7c124c38346ce9aef8ace87def0e3d5b2c",

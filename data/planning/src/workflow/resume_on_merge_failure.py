@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot, explicitly armed transition from a live legacy merge to v2."""
+"""Resume a failed taxonomy merge using batched catalog assignment."""
 import argparse
 from datetime import datetime, timezone
 import fcntl
@@ -98,7 +98,7 @@ def restart(state, state_path, trigger):
             source = root/filename
             if source.is_file():
                 shutil.copy2(source, backup/filename)
-        record = {'resumed_at':stamp(), 'reason':'User requested v2 after the next legacy taxonomy merge failure',
+        record = {'resumed_at':stamp(), 'reason':'Resume catalog assignment after a taxonomy merge failure',
                   'trigger':str(trigger[0]), 'previous_pid':pid,
                   'merge_strategy':'catalog_assignment_v2', 'assignment_batch_size':50,
                   'restart_from':resume_stage, 'checkpoint_backup':str(backup)}

@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK pyhdl_eval
+# BENCH-CODING-PLAN / BENCHMARK pyhdl_eval
 
 固定benchmark.id=pyhdl_eval。依据commit 8454f85774cdbe7ad3123cd57c8104fc2681e4dd，168题、19子类。每次只选一个目标框架和一个主子类，不能把PyMTL/PyRTL/Migen/Amaranth API混写。
 

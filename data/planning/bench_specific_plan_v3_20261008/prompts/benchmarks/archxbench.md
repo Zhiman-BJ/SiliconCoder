@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK archxbench
+# BENCH-CODING-PLAN / BENCHMARK archxbench
 
 固定benchmark.id=archxbench。目标是从简单RTL到复杂层次、数值与专用加速器的完整设计；本次依据v1.5 commit 0db0d0de25aad5238393d51bd97ce952e579fa1a。REQUEST.subtask指定level-0/1a/1b/1c/2/3/4/5/6；不把版本修正前后的题面/测试混合。
 

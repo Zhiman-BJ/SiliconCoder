@@ -28,7 +28,7 @@ The current three-stage Qwen review implementation is maintained under `coding_r
 Its answer stage is QA-only: it audits the delivered GT Answer directly against the literal Question,
 without using or grading CoT. Older golden/upstream answers are supporting evidence rather than an
 absolute oracle. Question conflicts and missing evidence are routed separately from repairable GT
-Answer defects. The maintained review prompt revision is QA-only v4.3 (2026-09-13), and the maintained K3 authoring revision is `k3-qa-authoring-v3.5-acceptance-witness-20260913`. Both were exercised on real old-pass/new-reject and old-reject/new-pass samples. The review engine uses durable stage
+Answer defects. The review engine uses durable stage
 folders, request fingerprints, retries, streaming receipts and `enable_thinking=true` with the
 Qwen sampling defaults recorded in `coding_repo/config.py`.
 

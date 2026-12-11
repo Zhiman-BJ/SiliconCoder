@@ -1,4 +1,4 @@
-"""Deterministic two-layer routing for post-V13 CoT enrichment."""
+"""Deterministic two-layer routing for CoT enrichment after verification."""
 
 from __future__ import annotations
 
@@ -100,9 +100,9 @@ def _validated_inputs(records: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
             raise ValueError(f"input record {index} is already CoT-enriched")
         validate_contract_record(record)
         if record.get("status") != "verified_pass":
-            raise ValueError(f"input record {index} is not a verified V13 pass")
+            raise ValueError(f"input record {index} is not a verified pass")
         if record.get("cot") is not False:
-            raise ValueError(f"input record {index} must be a native cot=false V13 row")
+            raise ValueError(f"input record {index} must be a native cot=false row")
         sample_id = record.get("sample_id")
         if not isinstance(sample_id, str) or not sample_id.strip():
             raise ValueError(f"input record {index} has no sample_id")
@@ -203,7 +203,7 @@ def enrich_record(
     route: str,
     thinking: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Preserve V13 fields byte-for-value and append only enrichment fields."""
+    """Preserve fields byte-for-value and append only enrichment fields."""
 
     validate_contract_record(original)
     output = copy.deepcopy(original)
@@ -234,7 +234,7 @@ def validate_enriched_record(
         raise ValueError("none_CoT must be a boolean")
     base = base_v13_record(record)
     if expected_original is not None and base != expected_original:
-        raise ValueError("CoT enrichment modified an original V13 field")
+        raise ValueError("CoT enrichment modified an original field")
     validate_contract_record(base)
 
     if record["none_CoT"]:
@@ -292,7 +292,7 @@ def validate_enriched_record(
 
 
 def build_mixed_train_record(enriched: dict[str, Any]) -> dict[str, Any]:
-    """Create a contract-valid training envelope without pretending it is V13."""
+    """Create a contract-valid training envelope around the verified QA record."""
 
     validate_enriched_record(enriched)
     base = base_v13_record(enriched)

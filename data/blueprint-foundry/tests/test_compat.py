@@ -10,7 +10,7 @@ import httpx2
 
 from foundry.runtime.compat import SglangCompatTransport, repair_body
 
-# Captured from http://<gateway>/v1/chat/completions on 2026-09-18.
+# Example chat-completion response.
 OBSERVED = {
     "id": "2e3925545f90426d8587412da24e9080",
     "object": "chat.completion",

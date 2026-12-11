@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / BENCHMARK rtllm_v2
+# BENCH-CODING-PLAN / BENCHMARK rtllm_v2
 
 固定benchmark.id=rtllm_v2。目标是自然语言规格到功能正确的Verilog设计；默认研究依据为官方v2.0 commit 41b26896e33b536940116a975626455eed3de65e。REQUEST须明确评测revision，v2.1不能静默与v2.0合并。
 

@@ -225,7 +225,7 @@ def generate_long_thought(
 ) -> dict[str, Any]:
     question = record.get("question")
     if not isinstance(question, str) or not question.strip():
-        raise ValueError("V13 question must be non-empty")
+        raise ValueError("question must be non-empty")
     normalized_base_url = normalize_responses_base_url(base_url)
     with OpenAI(api_key=api_key, base_url=normalized_base_url) as client:
         outcome = run_long_thought(

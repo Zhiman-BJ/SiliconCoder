@@ -1,4 +1,4 @@
-"""V13 QA generation policy and deterministic validators."""
+"""QA generation policy and deterministic validators."""
 
 from .connected_qa_policy import (
     build_generation_relevance_gate_prompt,

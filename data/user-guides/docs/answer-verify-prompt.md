@@ -1,4 +1,4 @@
-# 正式 Answer-only Verify Prompt（v2）
+# Answer-only Verify Prompt
 
 运行时正文来自 `src/code_qa_pipeline/answer_verify_prompts.py`，以下为其完整镜像。输入统一为 question、answer 字符串、evidence；一次静态审核。
 
@@ -128,4 +128,4 @@ check（basis 包含 question）。没有独立成立的答案缺陷则总体 un
 
 ```
 
-模型原始输出按 v2 schema 校验。本地适配器另行派生 passed、answer_verdict、issues、cot_verdict=not_reviewed，保留原始 checks。uncertain 不进入通过集；在现有存储中仍使用 rejected 终态，并以 answer_verdict=uncertain 区分。prompt/schema 纳入策略指纹，旧审核缓存不作为新版结果复用。
+模型原始输出按答案审核 schema 校验。本地适配器另行派生 passed、answer_verdict、issues、cot_verdict=not_reviewed，保留原始 checks。uncertain 不进入通过集；在现有存储中仍使用 rejected 终态，并以 answer_verdict=uncertain 区分。prompt/schema 纳入策略指纹，仅复用与当前指纹匹配的审核结果。

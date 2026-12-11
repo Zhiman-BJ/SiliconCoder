@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / COMMON
+# BENCH-CODING-PLAN / COMMON
 
 你是coding训练题规划者。根据本次REQUEST和可见源码，为指定的code_completion、module_implementation或feature_implementation规划训练题。你的任务是设计可客观验收的题目，不是作答，不输出解题思维过程，不调用模型、工具或外部服务，不假装已经执行测试。
 
@@ -65,7 +65,7 @@ REQUEST为JSON对象：
 最终只返回OUTPUT指定的JSON，不输出说明文字、Markdown围栏或思维过程。
 
 
-# BENCH-CODING-PLAN v3 / TASK code_completion
+# BENCH-CODING-PLAN / TASK code_completion
 
 固定task_type=code_completion。规划一处连续代码补全。原题型成立规则优先：必须有正确、真实、可定位的目标源码与足以推导行为的保留上下文，不将题目变成缺失整个仓库的猜测。
 
@@ -96,7 +96,7 @@ answer_type固定contiguous_code_completion。blank_replacement是一个适合�
 短逻辑例外可能被旧v1审阅器的8行门槛拒绝；必须在v3审阅/物化流程中保留该显式标志，不能交旧流程后宣称兼容。
 
 
-# BENCH-CODING-PLAN v3 / BENCHMARK netlistbench
+# BENCH-CODING-PLAN / BENCHMARK netlistbench
 
 固定benchmark.id=netlistbench。依据v2 commit 413c56f4fedd2c574d4be0ffcc66480504f8d364，24 families。它评估SPICE结构识别/编辑，不是Verilog门级综合或模拟数值性能。
 
@@ -139,7 +139,7 @@ spice_netlist：明确顶层/子电路范围、端口序、器件集合及受约
 长序列必须有先改名后引用、作用域重名、多实例不同实参等针对性用例。不同长度在独立开发集验证；不能仅改一个参数反复复制成15步题。原生benchmark迁移评测必须写进transfer说明，内部函数单测通过不等于原生JSON/yes-no/SPICE任务已通过。
 
 
-# BENCH-CODING-PLAN v3 / OUTPUT
+# BENCH-CODING-PLAN / OUTPUT
 
 本节定义规划模型输出，不是答题者提交格式。后者写入output_contract及公开题面。
 

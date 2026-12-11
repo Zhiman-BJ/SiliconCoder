@@ -1,7 +1,7 @@
 """Single-tool schemas for structured K3 outputs.
 
 Blueprint planning uses one submit_task_blueprint tool whose input_schema is
-the V2 Task Blueprint object. Do not split the blueprint across smaller tools.
+the Task Blueprint object. Do not split the blueprint across smaller tools.
 """
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def submit_node_skill_tool(leaf: dict[str, Any]) -> dict[str, Any]:
     return {
         "name": "submit_node_skill",
         "description": (
-            "Submit exactly one V2 Skill Card for this leaf. "
+            "Submit exactly one Skill Card for this leaf. "
             "Use only the supplied chunk bodies. Do not invent commands, "
             "options, versions, or chunk IDs. Do not write a question or answer."
         ),
@@ -122,7 +122,7 @@ def submit_task_blueprint_tool(seed: dict[str, Any]) -> dict[str, Any]:
     return {
         "name": "submit_task_blueprint",
         "description": (
-            "Submit exactly one V2 Task Blueprint. Schema is this tool's input_schema. "
+            "Submit exactly one Task Blueprint. Schema is this tool's input_schema. "
             "Do not write a student question, answer, messages, or thinking_chain. "
             "Every listed node must have one irreplaceable contribution. "
             "Multi-node relationships must be connected and cite source_chunks from both ends."

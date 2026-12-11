@@ -1,4 +1,4 @@
-"""Atomic, resumable publication of verified-pass V13 contract parts."""
+"""Atomic, resumable publication of verified-pass contract parts."""
 
 from __future__ import annotations
 

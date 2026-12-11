@@ -1,4 +1,12 @@
 {
+  "few_shot": 0,
+  "responses_per_case": 1,
+  "siliconcoder_reasoning_effort": "xhigh",
+  "seed": 42,
+  "thinking": true,
+  "request_timeout_seconds": 7200,
+  "retries": 1,
+  "context_window": 262144,
   "max_output_tokens": 65536,
   "user_prompt": "{question}",
   "benchmarks": {
@@ -6,61 +14,125 @@
       "instances": 302,
       "description": "default / HDL sandbox",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "default": 302
+      }
     },
     "VerilogEval-v2": {
       "instances": 311,
       "description": "spec-to-rtl, code-complete-iccad2023 / HDL sandbox",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "code-complete-iccad2023": 156,
+        "spec-to-rtl": 155
+      }
     },
     "RTLLM-v2": {
       "instances": 43,
       "description": "default / Icarus Verilog",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "default": 43
+      }
     },
     "VHDLBench": {
       "instances": 206,
       "description": "rtllm, verilog-eval / HDL sandbox",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "rtllm": 50,
+        "verilog-eval": 156
+      }
     },
     "PyHDL-Eval": {
       "instances": 1008,
       "description": "Python-embedded HDL / HDL sandbox",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "amaranth": 168,
+        "migen": 168,
+        "myhdl": 168,
+        "pymtl": 168,
+        "pyrtl": 168,
+        "verilog": 168
+      }
     },
     "NetlistBench": {
       "instances": 2342,
       "description": "netlist editing and judgment subsets",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "T1": 100,
+        "T2a": 100,
+        "T2b": 100,
+        "T3": 100,
+        "T4": 100,
+        "T5": 100,
+        "T6": 100,
+        "basic_compound_edit_sequence_12step": 100,
+        "basic_compound_edit_sequence_15step": 97,
+        "basic_compound_edit_sequence_3step": 100,
+        "basic_compound_edit_sequence_6step": 100,
+        "basic_compound_edit_sequence_9step": 100,
+        "connectivity_edit": 100,
+        "device_add": 100,
+        "device_remove": 100,
+        "device_replace": 100,
+        "judgment": 100,
+        "parameter_edit": 100,
+        "rename_propagation": 100,
+        "subckt_inline_expand": 45,
+        "subckt_internal_compound_3step": 100,
+        "subckt_internal_compound_6step": 100,
+        "subckt_internal_compound_9step": 100,
+        "subckt_port_swap": 100
+      }
     },
     "Pluto": {
       "instances": 116,
-      "description": "easy, medium, hard / Yosys formal sandbox",
+      "description": "easy, medium, hard / Yosys-Sky130 suite, Icarus functional simulation",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "easy": 35,
+        "hard": 38,
+        "medium": 43
+      }
     },
     "Rule2DRC": {
       "instances": 1000,
       "description": "default / KLayout sandbox",
       "temperature": 0,
-      "top_p": 1
+      "top_p": 1,
+      "subset_counts": {
+        "default": 1000
+      }
     },
     "CreativEval": {
       "instances": 120,
       "description": "fluency-originality-base, elaboration / HDL sandbox",
       "temperature": 0.3,
-      "top_p": 0.95
+      "top_p": 0.95,
+      "subset_counts": {
+        "elaboration": 9,
+        "fluency-originality-base": 111
+      }
     },
     "ChipBench": {
       "instances": 133,
       "description": "generation, debug-zero-shot / HDL sandbox",
       "temperature": 0.85,
-      "top_p": 0.95
+      "top_p": 0.95,
+      "subset_counts": {
+        "debug-zero-shot": 89,
+        "generation": 44
+      }
     }
   }
 }

@@ -14,8 +14,8 @@ from evalscope_semi.official_prompts import VHDLBENCH_SYSTEM_PROMPT
     default_subset="rtllm", prompt_template="{question}",
     system_prompt=VHDLBENCH_SYSTEM_PROMPT,
     few_shot_num=0, metric_list=["acc", "pass@1"],
+    primary_metric="pass@1",
     tags=["Semiconductor", "Coding", "VHDL", "Sandbox"],
-    extra_params={"generation_defaults": {"thinking": None, "maxTokens": 32768, "temperature": 0, "timeout": 1200, "retries": 1}},
 ))
 class VHDLBenchAdapter(FrozenSandboxAdapter):
     EVALUATOR = "vhdlbench-v1.1-official-vunit-ghdl"

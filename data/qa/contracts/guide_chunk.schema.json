@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "guide-chunk-v1",
   "title": "guide-chunk-v1 User Guide 切分 chunk",
-  "description": "guide-native 链路的 guide chunk 记录。与 V13 链路的 chunk-metadata-v1 是两条链路各自的 chunk 契约，不混用；迁移见 INTERMEDIATE_DATA_FORMAT.md §8。",
+  "description": "guide-native 链路的 guide chunk 记录。与 QA 验证链路的 chunk-metadata-v1 是两条链路各自的 chunk 契约，不混用；迁移见 INTERMEDIATE_DATA_FORMAT.md §8。",
   "type": "object",
   "required": [
     "chunk_id",

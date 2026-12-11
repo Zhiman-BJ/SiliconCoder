@@ -6,12 +6,14 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from .code_extraction import final_answer
 from evalscope_semi.third_party.netlistbench import eval_equivalence_label
 from evalscope_semi.third_party.netlistbench import eval_ir_match
 from evalscope_semi.third_party.netlistbench import eval_recognition
 
 
 def evaluate_case(record: dict[str, Any], prediction: str) -> tuple[bool, dict[str, Any]]:
+    prediction = final_answer(prediction).strip()
     kind = record["kind"]
     if kind == "judgment":
         expected = record["case"]["judgment_label"]["expected_answer"]
@@ -26,6 +28,8 @@ def evaluate_case(record: dict[str, Any], prediction: str) -> tuple[bool, dict[s
             case["expected"], parsed, record.get("ir"), case.get("target")
         )
         return verdict == "pass", {"verdict": verdict, "detail": detail}
+    if kind != "edit":
+        raise ValueError(f"Unknown NetlistBench case kind: {kind!r}")
     with tempfile.TemporaryDirectory(prefix="netlistbench-") as value:
         root = Path(value)
         case_path = root / "case.json"

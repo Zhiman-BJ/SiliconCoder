@@ -1,4 +1,4 @@
-# BENCH-CODING-PLAN v3 / TASK code_completion
+# BENCH-CODING-PLAN / TASK code_completion
 
 固定task_type=code_completion。规划一处连续代码补全。原题型成立规则优先：必须有正确、真实、可定位的目标源码与足以推导行为的保留上下文，不将题目变成缺失整个仓库的猜测。
 

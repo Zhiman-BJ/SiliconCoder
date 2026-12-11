@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route finalized V13 QA records through optional thinking synthesis paths."""
+"""Route finalized QA records through optional thinking synthesis paths."""
 
 from __future__ import annotations
 
@@ -859,7 +859,7 @@ def main() -> None:
     records = read_jsonl(args.input_jsonl)
     if args.expected_count and len(records) != args.expected_count:
         raise ValueError(
-            f"expected {args.expected_count} V13 rows, found {len(records)}; "
+            f"expected {args.expected_count} rows, found {len(records)}; "
             "pass --expected-count 0 to disable this guard"
         )
     route_ratios = parse_route_ratios(args.route_ratios)

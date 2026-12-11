@@ -1,4 +1,4 @@
-"""One-shot Kimi K3 Q-only generation with the V13 read-only evidence gate."""
+"""One-shot Kimi K3 Q-only generation with the read-only evidence gate."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _validate_teacher_backend_payload(
 def references_from_v13(record: dict[str, Any]) -> list[dict[str, Any]]:
     supporting_claims = record.get("supporting_claims")
     if not isinstance(supporting_claims, list) or not supporting_claims:
-        raise ValueError("V13 record needs non-empty supporting_claims")
+        raise ValueError("record needs non-empty supporting_claims")
     return runtime.normalize_references(
         {"answer_claims": supporting_claims}
     )
@@ -59,7 +59,7 @@ def build_teacher_stage_key(
 ) -> str:
     question = record.get("question")
     if not isinstance(question, str) or not question.strip():
-        raise ValueError("V13 question must be non-empty")
+        raise ValueError("question must be non-empty")
     return canonical_hash(
         {
             "stage_version": TEACHER_STAGE_VERSION,
@@ -116,7 +116,7 @@ def request_teacher_response(
 
     question = record.get("question")
     if not isinstance(question, str) or not question.strip():
-        raise ValueError("V13 question must be non-empty")
+        raise ValueError("question must be non-empty")
     payload = runtime.build_teacher_payload(
         question,
         teacher_model,
@@ -202,7 +202,7 @@ def parse_teacher_response_stage(
     response = response_stage["raw_response"]
     teacher = runtime.parse_chat_response(
         response,
-        "V13 Q-only teacher",
+        "Q-only teacher",
         require_reasoning=True,
     )
     reasoning = teacher["reasoning_content"]
@@ -278,7 +278,7 @@ def validate_teacher_stage(
             return False
         parsed = runtime.parse_chat_response(
             response,
-            "cached V13 Q-only teacher",
+            "cached Q-only teacher",
             require_reasoning=True,
         )
         reasoning = parsed["reasoning_content"]
