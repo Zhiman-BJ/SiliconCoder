@@ -5,7 +5,7 @@
 <p align="center">
   <strong><a href="https://arxiv.org/abs/2612.09384">📄 Paper</a></strong> &nbsp;|&nbsp;
   <strong><a href="https://albertwyp.github.io/SiliconCoder/">🌐 Project Page</a></strong> &nbsp;|&nbsp;
-  <strong>🤗 Model</strong>
+  <strong><a href="https://huggingface.co/zhiman-ai/SiliconCoder">🤗 Model</a></strong>
 </p>
 
 ## Introduction
@@ -24,7 +24,7 @@
 
 ## News
 
-- **2026-12-12** — We will release the SiliconCoder model weights on Hugging Face and open-source the code for data synthesis, training, and evaluation.
+- **2026-12-12** — The [SiliconCoder model weights](https://huggingface.co/zhiman-ai/SiliconCoder) are now available on Hugging Face. We also released the code for data synthesis, training, and evaluation.
 - **2026-12-06** — We submitted the SiliconCoder paper to arXiv. [Read the paper](https://arxiv.org/abs/2612.09384)
 
 ## Evaluation results
